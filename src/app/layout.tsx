@@ -99,6 +99,8 @@ export const metadata: Metadata = {
   ...(process.env.GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
     : {}),
+  // Proves to Cryptomus (crypto payments) that we own trybookai.com.
+  other: { cryptomus: "18ad0e6d" },
 };
 
 export const viewport: Viewport = {
