@@ -119,7 +119,9 @@ export function HeroComposer() {
         className="block w-full resize-none bg-transparent px-5 pb-2 pt-4 text-[16px] leading-relaxed text-[#0a2540] outline-none placeholder:text-[#a3acb9]"
       />
       <div className="flex flex-col gap-3 px-3 pb-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="-mx-3 flex items-center gap-1.5 overflow-x-auto px-5 scrollbar-none sm:mx-0 sm:px-2">
+        {/* Genre chips are a desktop nicety; on phones the typed placeholder
+            already shows example ideas, so the chips stay out of the way. */}
+        <div className="-mx-3 hidden items-center gap-1.5 overflow-x-auto px-5 scrollbar-none sm:mx-0 sm:flex sm:px-2">
           {IDEAS.map((idea) => {
             const active = prompt === idea.prompt;
             return (

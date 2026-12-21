@@ -10,10 +10,11 @@ const ACCENT_WORD = "finished";
 
 const delay = (i: number) => ({ "--i": i }) as CSSProperties;
 
+/** Kept to a few words each: the hero is read in a glance, on a phone. */
 const TRUST_POINTS = [
-  "You keep the rights to your book",
-  "Export to PDF and EPUB",
-  "Audiobook narration built in",
+  `${PLANS.FREE.pagesLimit} pages free`,
+  "No card needed",
+  "You keep the rights",
 ];
 
 export function HomeHero({ covers }: { covers: LandingCoverBook[] }) {
@@ -42,20 +43,14 @@ export function HomeHero({ covers }: { covers: LandingCoverBook[] }) {
             </span>
           </h1>
           <p
-            className="home-rise mt-6 max-w-[500px] text-[17px] leading-relaxed text-[#425466]"
+            className="home-rise mt-6 max-w-[440px] text-[17px] leading-relaxed text-[#425466]"
             style={delay(6)}
           >
-            Describe your story in one sentence. BookAI outlines every chapter,
-            writes the full manuscript, designs the cover and narrates the
-            audiobook. Export it and publish it under your name.
+            Chapters, cover and audiobook from one sentence.
           </p>
-          <div className="home-rise mt-9" style={delay(8)}>
+          <div className="home-rise mt-8" style={delay(8)}>
             <HeroComposer />
-            <p className="mt-3 px-1 text-[13px] text-[#697386]">
-              Free plan. Write your first {PLANS.FREE.pagesLimit} pages today.
-              No credit card needed.
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 px-1 text-[13px] text-[#425466]">
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 px-1 text-[13px] text-[#697386]">
               {TRUST_POINTS.map((point) => (
                 <li key={point} className="inline-flex items-center gap-1.5">
                   <Check aria-hidden className="h-3.5 w-3.5 text-[#0e6245]" />
