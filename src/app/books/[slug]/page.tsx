@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/json-ld";
 import { bookJsonLd, breadcrumbJsonLd, truncateForMeta } from "@/lib/seo";
 import { parseMusicScore } from "@/lib/audio-generator/score-types";
+import { isListableBook } from "@/lib/showcase-quality";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -85,6 +86,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `Read ${book.title}, an AI-generated ${book.genre ?? "book"} by ${author} on BookAI.`;
   // A book with no finished chapters renders only a placeholder — thin content.
   const hasReadableChapters = book.chapters.some((c) => c.status === "COMPLETED");
+  // Placeholder titles and adult books stay readable at their URL but are
+  // kept out of search results, so they don't define the site to Google.
+  const indexable = hasReadableChapters && isListableBook(book);
   const url = `${getAppUrl()}/books/${book.slug}`;
   const coverUrl = book.coverImage
     ? `${getAppUrl()}/api/books/cover/${book.slug}`
@@ -116,7 +120,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [coverUrl],
     },
-    robots: hasReadableChapters
+    robots: indexable
       ? { index: true, follow: true }
       : { index: false, follow: true },
   };

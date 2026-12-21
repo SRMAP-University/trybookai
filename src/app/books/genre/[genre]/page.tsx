@@ -12,6 +12,7 @@ import {
   buildPageMetadata,
   itemListJsonLd,
 } from "@/lib/seo";
+import { isListableBook } from "@/lib/showcase-quality";
 
 type Props = { params: Promise<{ genre: string }> };
 
@@ -44,10 +45,11 @@ export default async function GenreBooksPage({ params }: Props) {
   const genre = await resolveGenre(slug);
   if (!genre) notFound();
 
-  const books = await db.book.findMany({
+  const candidates = await db.book.findMany({
     where: { isPublic: true, genre, chapters: { some: { status: "COMPLETED" } } },
     orderBy: { updatedAt: "desc" },
-    take: 80,
+    // Over-fetch: placeholder and adult books are filtered out below.
+    take: 160,
     select: {
       slug: true,
       title: true,
@@ -60,6 +62,8 @@ export default async function GenreBooksPage({ params }: Props) {
       _count: { select: { chapters: true } },
     },
   });
+
+  const books = candidates.filter(isListableBook).slice(0, 80);
 
   if (books.length === 0) notFound();
 

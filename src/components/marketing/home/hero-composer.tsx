@@ -144,7 +144,7 @@ export function HeroComposer() {
           type="submit"
           className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#635bff] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#5851e5]"
         >
-          Start writing
+          Write my book free
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </button>
       </div>

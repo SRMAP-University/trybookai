@@ -6,6 +6,7 @@ import { Footer } from "@/components/marketing/footer";
 import { BookCover } from "@/components/dashboard/book-cover";
 import { JsonLd } from "@/components/seo/json-ld";
 import { genreToSlug, getAppUrl } from "@/lib/book-public";
+import { isListableBook } from "@/lib/showcase-quality";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
@@ -42,7 +43,7 @@ export default async function PublicBooksPage({ searchParams }: Props) {
   const { q } = await searchParams;
   const query = q?.trim();
 
-  const books = await db.book.findMany({
+  const candidates = await db.book.findMany({
     where: {
       isPublic: true,
       // Same rule as the sitemap: drafts and failed books with nothing to read stay out.
@@ -58,7 +59,8 @@ export default async function PublicBooksPage({ searchParams }: Props) {
         : {}),
     },
     orderBy: { updatedAt: "desc" },
-    take: 120,
+    // Over-fetch: placeholder and adult books are filtered out below.
+    take: 200,
     select: {
       slug: true,
       title: true,
@@ -80,6 +82,10 @@ export default async function PublicBooksPage({ searchParams }: Props) {
       _count: { select: { chapters: true } },
     },
   });
+
+  // Placeholder titles and adult books stay readable at their own URL but
+  // are left out of the library listing.
+  const books = candidates.filter(isListableBook).slice(0, 120);
 
   const genreRows = await db.book.groupBy({
     by: ["genre"],

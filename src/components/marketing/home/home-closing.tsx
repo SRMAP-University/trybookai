@@ -26,7 +26,7 @@ export function HomeClosing({ covers }: { covers: LandingCoverBook[] }) {
             className="rv group mt-10 inline-flex items-center gap-2 rounded-full bg-[#635bff] px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#5851e5]"
             style={{ "--i": 2 } as CSSProperties}
           >
-            Start writing
+            Write my book free
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

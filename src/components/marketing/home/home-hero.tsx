@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
+import { Check } from "lucide-react";
 import type { LandingCoverBook } from "@/lib/landing-covers";
+import { PLANS } from "@/lib/constants";
 import { HeroComposer } from "@/components/marketing/home/hero-composer";
 import { HeroCovers } from "@/components/marketing/home/hero-covers";
 
@@ -7,6 +9,12 @@ const HEADLINE = ["From", "one", "idea", "to", "a", "finished", "book."];
 const ACCENT_WORD = "finished";
 
 const delay = (i: number) => ({ "--i": i }) as CSSProperties;
+
+const TRUST_POINTS = [
+  "You keep the rights to your book",
+  "Export to PDF and EPUB",
+  "Audiobook narration built in",
+];
 
 export function HomeHero({ covers }: { covers: LandingCoverBook[] }) {
   return (
@@ -34,13 +42,27 @@ export function HomeHero({ covers }: { covers: LandingCoverBook[] }) {
             </span>
           </h1>
           <p
-            className="home-rise mt-6 max-w-[440px] text-[17px] leading-relaxed text-[#425466]"
+            className="home-rise mt-6 max-w-[500px] text-[17px] leading-relaxed text-[#425466]"
             style={delay(6)}
           >
-            Outline, write, cover and narrate — a whole book from one premise.
+            Describe your story in one sentence. BookAI outlines every chapter,
+            writes the full manuscript, designs the cover and narrates the
+            audiobook. Export it and publish it under your name.
           </p>
           <div className="home-rise mt-9" style={delay(8)}>
             <HeroComposer />
+            <p className="mt-3 px-1 text-[13px] text-[#697386]">
+              Free plan. Write your first {PLANS.FREE.pagesLimit} pages today.
+              No credit card needed.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 px-1 text-[13px] text-[#425466]">
+              {TRUST_POINTS.map((point) => (
+                <li key={point} className="inline-flex items-center gap-1.5">
+                  <Check aria-hidden className="h-3.5 w-3.5 text-[#0e6245]" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

@@ -25,9 +25,9 @@ import {
 export const revalidate = 120;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "AI Book Generator: Write a Full-Length Book with AI — BookAI",
+  title: "AI Book Generator: Write, Cover & Narrate a Full Book | BookAI",
   description:
-    "Write a full-length book with AI. BookAI outlines chapters, drafts the manuscript, generates a cover, narrates an audiobook, and exports PDF or EPUB.",
+    "Turn one idea into a full-length book with AI. BookAI outlines chapters, writes the manuscript, designs the cover and narrates the audiobook. Start free.",
   path: "/",
   absolute: true,
 });

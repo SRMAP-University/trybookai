@@ -23,7 +23,7 @@ const CARDS: { key: PlanKey; featuresLabel: string; highlight: boolean }[] = [
 const CTA: Record<PlanKey, string> = {
   FREE: "Start free",
   PRO: "Get Pro",
-  ENTERPRISE: "Start free trial",
+  ENTERPRISE: `Try free for ${PREMIUM_TRIAL.days} days`,
   UNLIMITED: "Get Unlimited",
 };
 
@@ -43,7 +43,7 @@ export function HomePricing() {
           <h2 className="rv home-serif text-[40px] leading-[1.02] text-[#0a2540] sm:text-[56px]">
             Start free.
             <br />
-            <span className="text-[#697386]">Write more later.</span>
+            <span className="text-[#697386]">Upgrade when your book grows.</span>
           </h2>
 
           <div
@@ -97,7 +97,7 @@ export function HomePricing() {
             const notes: { text: string; tone: "green" | "purple" }[] = [];
             if (card.key === "ENTERPRISE") {
               notes.push({
-                text: `${PREMIUM_TRIAL.days}-day free trial, then $${price}/${yearly ? "yr" : "mo"}`,
+                text: `${PREMIUM_TRIAL.days}-day free trial (card required), then $${price}/${yearly ? "yr" : "mo"}`,
                 tone: "green",
               });
             }
@@ -193,7 +193,9 @@ export function HomePricing() {
         </div>
 
         <p className="mt-6 text-[12.5px] text-[#697386]">
-          *Subject to the{" "}
+          No credit card needed for the free plan. The Premium trial asks
+          for a card, and you can cancel before it ends. Paid plans include
+          audiobook narration. *Unlimited is subject to the{" "}
           <Link
             href={`${LEGAL.terms}#unlimited-fair-use`}
             className="font-medium text-[#0a2540] underline underline-offset-2"
