@@ -1,3 +1,10 @@
+import { BOOK_LANGUAGES } from "@/lib/constants";
+
+const LANGUAGE_NAMES = BOOK_LANGUAGES.map((language) => language.label);
+const LANGUAGE_LIST = `${LANGUAGE_NAMES.slice(0, -1).join(", ")} and ${
+  LANGUAGE_NAMES[LANGUAGE_NAMES.length - 1]
+}`;
+
 export type SiteFaq = {
   question: string;
   answer: string;
@@ -38,6 +45,15 @@ export const SITE_FAQS: SiteFaq[] = [
     question: "Who owns the books I generate?",
     answer:
       "You keep the rights to the manuscripts you create and export, subject to the Terms of Service. Treat AI as a drafting assistant, then edit, fact-check, and publish under your own name.",
+  },
+  {
+    question: "Can I sell my book on Amazon KDP?",
+    answer:
+      "Yes. You keep the rights to the books you create, subject to the Terms of Service, so you can publish them on Amazon KDP and other stores. Amazon asks authors to tell them when a book's text, images or translation were made with AI. Edit your manuscript, check facts, and publish it under your own name.",
+  },
+  {
+    question: "Which languages can BookAI write in?",
+    answer: `BookAI writes books in ${LANGUAGE_LIST}. Pick a language when you set up your book, and the outline and chapters are written in it.`,
   },
   {
     question: "Are books on BookAI public?",

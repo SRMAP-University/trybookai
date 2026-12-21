@@ -84,8 +84,8 @@ export default function FeaturesPage() {
               Everything you need to write and publish books with AI
             </h1>
             <p className="mx-auto mt-4 max-w-[640px] text-[17px] leading-relaxed text-[#6b6b6b]">
-              BookAI combines manuscript generation, editing, audiobooks, and
-              publishing tools in one workspace built for authors.
+              Write the manuscript, edit every chapter, design the cover and
+              narrate the audiobook, all in one place.
             </p>
           </div>
         </section>

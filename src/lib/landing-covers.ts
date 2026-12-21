@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { SAMPLE_BOOKS } from "@/lib/sample-books";
+import { isHomeShowcaseBook } from "@/lib/showcase-quality";
 
 export type LandingCoverBook = {
   id: string;
@@ -21,6 +22,9 @@ const SAMPLE_AS_LANDING: LandingCoverBook[] = SAMPLE_BOOKS.map((b) => ({
 /**
  * Recent public books with covers, for the landing page and dashboard
  * showcases. Private books never appear: these surfaces are public.
+ * Only books that pass the home showcase bar (real title, a description,
+ * a finished chapter, nothing adult) are shown; the rest stay in place
+ * for their authors but don't represent BookAI to new visitors.
  */
 export async function getRecentLandingCovers(
   limit = 4
@@ -30,12 +34,15 @@ export async function getRecentLandingCovers(
       where: {
         isPublic: true,
         coverImage: { not: null },
+        chapters: { some: { status: "COMPLETED" } },
       },
       orderBy: [{ updatedAt: "desc" }],
-      take: limit,
+      // Over-fetch: many recent books fail the showcase bar below.
+      take: limit * 8,
       select: {
         id: true,
         title: true,
+        description: true,
         genre: true,
         coverImage: true,
         slug: true,
@@ -51,7 +58,7 @@ export async function getRecentLandingCovers(
       return [];
     });
 
-  const books: LandingCoverBook[] = recent.map((b) => ({
+  const books: LandingCoverBook[] = recent.filter(isHomeShowcaseBook).map((b) => ({
     id: b.id,
     title: b.title,
     genre: b.genre,

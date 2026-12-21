@@ -15,7 +15,7 @@ export function HomeShelf({ covers }: { covers: LandingCoverBook[] }) {
     <section className="pb-24 md:pb-32">
       <InView className="mx-auto flex max-w-[1200px] items-end justify-between gap-6 px-6">
         <h2 className="rv home-serif text-[34px] leading-none text-[#0a2540] sm:text-[48px]">
-          Fresh from the press
+          Books written with BookAI
         </h2>
         <Link
           href="/books"
