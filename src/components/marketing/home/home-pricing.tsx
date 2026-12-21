@@ -97,7 +97,7 @@ export function HomePricing() {
             const notes: { text: string; tone: "green" | "purple" }[] = [];
             if (card.key === "ENTERPRISE") {
               notes.push({
-                text: `${PREMIUM_TRIAL.days}-day free trial, then $${price}/${yearly ? "yr" : "mo"}`,
+                text: `${PREMIUM_TRIAL.days}-day free trial (card required), then $${price}/${yearly ? "yr" : "mo"}`,
                 tone: "green",
               });
             }
@@ -193,7 +193,8 @@ export function HomePricing() {
         </div>
 
         <p className="mt-6 text-[12.5px] text-[#697386]">
-          No credit card needed for the free plan. Paid plans include
+          No credit card needed for the free plan. The Premium trial asks
+          for a card, and you can cancel before it ends. Paid plans include
           audiobook narration. *Unlimited is subject to the{" "}
           <Link
             href={`${LEGAL.terms}#unlimited-fair-use`}
